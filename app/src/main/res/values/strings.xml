@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Product Application</string>
+    <string name="back_button">Back button</string>
+    <string name="str_product_list">Product List</string>
+    <string name="str_product_details">Product Details</string>
+    <string name="str_profile">My Profile</string>
+    <string name="str_loading">Loading</string>
+    <string name="str_loading_failed">Failed to load</string>
+    <string name="str_retry">Retry</string>
+    <string name="str_product_price">\u20B9 %s</string>
+    <string name="str_test_user_name">David Doe</string>
+    <string name="str_test_user_email">david@email.com</string>
+    <string name="str_account">Account</string>
+    <string name="str_manage_your_account">Manage your account</string>
+    <string name="str_orders">Orders</string>
+    <string name="str_orders_history">Orders history</string>
+    <string name="str_addresses">Addresses</string>
+    <string name="str_your_saved_addresses">Your Saved addresses</string>
+    <string name="str_saved_cards">Saved Cards</string>
+    <string name="str_your_saved_card">Your Saved debit/credit cards</string>
+    <string name="str_settings">Settings</string>
+    <string name="str_app_notification_settings">App notification settings</string>
+    <string name="str_help_center">Help Center</string>
+    <string name="str_faqs_customer_support">FAQs and customer support</string>
+    <string name="str_alert">Alert</string>
+    <string name="str_no_internet_connection_msg">No Internet Connection </string>
+    <string name="str_back">back button</string>
+    <string name="product_image_content_description">Product Image %s</string>
+    <string name="str_error_invalid_product_id">Invalid Product ID</string>
+
+</resources>
