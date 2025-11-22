@@ -1,4 +1,4 @@
-package com.swarajaya.productapplication.products.presentation
+package com.swarajaya.productapplication.products.presentation.viewmodel
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -6,10 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.swarajaya.productapplication.R
 import com.swarajaya.productapplication.core.domain.StringProvider
 import com.swarajaya.productapplication.core.presentation.ResultEvent
-import com.swarajaya.productapplication.products.domain.GetProductByIdUseCase
-import com.swarajaya.productapplication.products.domain.Product
+import com.swarajaya.productapplication.products.domain.model.Product
+import com.swarajaya.productapplication.products.domain.usecase.GetProductByIdUseCase
 import com.swarajaya.productapplication.utils.AppConstants
-
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,7 +33,8 @@ class ProductDetailsViewModel @Inject constructor(
                 getProductDetails(productId)
             } else {
                 // Handle the case where the ID is invalid
-                _productState.value = ResultEvent.Error(stringProvider.getString(R.string.str_error_invalid_product_id))
+                _productState.value =
+                    ResultEvent.Error(stringProvider.getString(R.string.str_error_invalid_product_id))
             }
         }
     }

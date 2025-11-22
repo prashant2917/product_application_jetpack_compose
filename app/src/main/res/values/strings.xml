@@ -27,5 +27,14 @@
     <string name="str_back">back button</string>
     <string name="product_image_content_description">Product Image %s</string>
     <string name="str_error_invalid_product_id">Invalid Product ID</string>
+    <string name="str_login">Login</string>
+    <string name="str_username">Username</string>
+    <string name="str_password">Password</string>
+    <string name="str_dismiss">Dismiss</string>
+
+    <!--Network message-->
+    <string name="str_common_network_error_message">"An unexpected error occurred"</string>
+    <string name="str_no_internet_message">Network error: Please check your connection.</string>
+
 
 </resources>

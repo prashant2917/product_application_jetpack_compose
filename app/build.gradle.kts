@@ -15,7 +15,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.tcs.productapplication"
+        applicationId = "com.swarajaya.productapplication"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -84,6 +84,7 @@ dependencies {
     implementation(libs.org.jetbrains.kotlinx.serialization.json)
     implementation(libs.com.jakewharton.retrofit.retrofit2.kotlinx.serialization.converter)
     implementation(libs.com.squareup.okhttp3.logging.interceptor)
+    implementation(libs.androidx.datastore.preferences)
 
 
     testImplementation(libs.junit)

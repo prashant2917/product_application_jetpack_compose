@@ -2,8 +2,9 @@ package com.swarajaya.productapplication.di
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import com.swarajaya.productapplication.BuildConfig
-import com.swarajaya.productapplication.network.NetworkConstants
-import com.swarajaya.productapplication.network.ProductApiService
+import com.swarajaya.productapplication.network.data.HeaderInterceptor
+import com.swarajaya.productapplication.network.data.NetworkConstants
+import com.swarajaya.productapplication.network.domain.ProductApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -30,6 +31,7 @@ class NetworkModule {
     fun providesHttpClient(httpLoggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
         return OkHttpClient()
             .newBuilder()
+            .addInterceptor(HeaderInterceptor())
             .addInterceptor(httpLoggingInterceptor)
             .connectTimeout(120, TimeUnit.SECONDS)
             .readTimeout(120, TimeUnit.SECONDS)
@@ -40,11 +42,16 @@ class NetworkModule {
     @Provides
     @Singleton
     fun providesRetrofit(httpClient: OkHttpClient): Retrofit {
+        val contentType = "application/json".toMediaType()
+        val json = Json {
+            ignoreUnknownKeys = true
+            isLenient = true
+        }
         return Retrofit
             .Builder()
             .baseUrl(NetworkConstants.ApiConstants.BASE_URL)
             .client(httpClient)
-            .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+            .addConverterFactory(json.asConverterFactory(contentType))
             .build()
     }
 

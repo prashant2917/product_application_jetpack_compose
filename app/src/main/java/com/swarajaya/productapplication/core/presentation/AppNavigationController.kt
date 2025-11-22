@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.swarajaya.productapplication.R
+import com.swarajaya.productapplication.auth.presentation.LoginScreen
 import com.swarajaya.productapplication.products.presentation.ProductDetailsScreen
 import com.swarajaya.productapplication.products.presentation.ProductListScreen
 import com.swarajaya.productapplication.utils.AppConstants
@@ -18,14 +19,22 @@ import com.swarajaya.productapplication.utils.AppConstants
 fun AppNavigationController(
     navController: NavHostController,
 
-) {
+    ) {
 
     NavHost(
         navController = navController,
-        startDestination =  AppNavigationScreen.PRODUCT_LIST.name
+        startDestination = AppNavigationScreen.SPLASH.name
     ) {
+        composable(AppNavigationScreen.SPLASH.name) {
+            SplashScreen(navController)
+        }
+
+        composable(AppNavigationScreen.LOGIN.name) {
+            LoginScreen(navController)
+        }
+
         composable(route = AppNavigationScreen.PRODUCT_LIST.name) {
-           ProductListScreen(navController = navController, productViewModel = hiltViewModel())
+            ProductListScreen(navController = navController, productViewModel = hiltViewModel())
         }
 
         composable(
@@ -44,6 +53,7 @@ fun AppNavigationController(
 
 
 enum class AppNavigationScreen {
+    SPLASH, // New screen
     LOGIN,
     PRODUCT_LIST,
     PRODUCT_DETAILS,
@@ -51,7 +61,8 @@ enum class AppNavigationScreen {
     USER_LIST
 }
 
-val noBackButtonRoutes = setOf(AppNavigationScreen.LOGIN.name, AppNavigationScreen.PRODUCT_LIST.name)
+val noBackButtonRoutes =
+    setOf(AppNavigationScreen.LOGIN.name, AppNavigationScreen.PRODUCT_LIST.name)
 
 fun String?.getScreenTitle(context: Context): String {
     return when (this) {

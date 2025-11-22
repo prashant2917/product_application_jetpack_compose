@@ -1,7 +1,7 @@
-package com.swarajaya.productapplication.products.domain
+package com.swarajaya.productapplication.products.domain.model
 
 data class ProductList(
-val productsList : List<Product>?
+    val productsList: List<Product>?
 )
 
 

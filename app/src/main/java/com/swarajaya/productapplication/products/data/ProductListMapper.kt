@@ -2,8 +2,8 @@ package com.swarajaya.productapplication.products.data
 
 import com.swarajaya.productapplication.products.data.dto.ProductDto
 import com.swarajaya.productapplication.products.data.dto.ProductListDto
-import com.swarajaya.productapplication.products.domain.Product
-import com.swarajaya.productapplication.products.domain.ProductList
+import com.swarajaya.productapplication.products.domain.model.Product
+import com.swarajaya.productapplication.products.domain.model.ProductList
 
 fun ProductListDto.mapProductListDtoToDomain(): ProductList {
     return (

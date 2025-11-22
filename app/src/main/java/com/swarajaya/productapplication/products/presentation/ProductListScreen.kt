@@ -27,7 +27,8 @@ import com.swarajaya.productapplication.core.presentation.AppHeader
 import com.swarajaya.productapplication.core.presentation.AppNavigationScreen
 import com.swarajaya.productapplication.core.presentation.ResultEvent
 import com.swarajaya.productapplication.core.presentation.getScreenTitle
-import com.swarajaya.productapplication.products.domain.Product
+import com.swarajaya.productapplication.products.domain.model.Product
+import com.swarajaya.productapplication.products.presentation.viewmodel.ProductViewModel
 import com.swarajaya.productapplication.utils.AppLogger
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
@@ -45,7 +46,10 @@ fun ProductListScreen(navController: NavHostController, productViewModel: Produc
     Scaffold(
         snackbarHost = { SnackbarHost(snackBarHostState) },
         topBar = {
-            AppHeader(title = AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(context = navController.context), navController = navController)
+            AppHeader(
+                title = AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(context = navController.context),
+                navController = navController
+            )
         }
     ) { contentPadding ->
 
@@ -60,18 +64,19 @@ fun ProductListScreen(navController: NavHostController, productViewModel: Produc
                     .fillMaxSize()
                     .padding(8.dp), // Additional padding for content if needed
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = if(state is ResultEvent.Success) Arrangement.Top else Arrangement.Center // Changed to Top to show card at the top
+                verticalArrangement = if (state is ResultEvent.Success) Arrangement.Top else Arrangement.Center // Changed to Top to show card at the top
             ) {
 
                 when (state) {
+                    is ResultEvent.Idle -> {}
                     is ResultEvent.Success -> {
                         AppLogger.debug(message = "Success ${state.data.productsList?.size}")
-                        LazyColumn (modifier = Modifier.padding(12.dp)) {
+                        LazyColumn(modifier = Modifier.padding(12.dp)) {
                             items(
-                                items = state.data.productsList?:emptyList(),
-                                key =  { product : Product-> product.id?:0}
-                                ) { productRow : Product ->
-                              ProductItem(
+                                items = state.data.productsList ?: emptyList(),
+                                key = { product: Product -> product.id ?: 0 }
+                            ) { productRow: Product ->
+                                ProductItem(
                                     product = productRow,
                                     navController = navController,
                                     modifier = Modifier.padding(dimensionResource(R.dimen.padding_small))

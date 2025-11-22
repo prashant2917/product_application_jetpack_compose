@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,11 +23,9 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.swarajaya.productapplication.R
-import com.swarajaya.productapplication.main.ui.theme.rating_icon_color
-import com.swarajaya.productapplication.products.domain.Product
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.twotone.Star
 import com.swarajaya.productapplication.core.presentation.AppNavigationScreen
+import com.swarajaya.productapplication.main.ui.theme.rating_icon_color
+import com.swarajaya.productapplication.products.domain.model.Product
 
 @Composable
 fun ProductItem(product: Product, modifier: Modifier, navController: NavController) {
@@ -38,7 +38,7 @@ fun ProductItem(product: Product, modifier: Modifier, navController: NavControll
                 .padding(dimensionResource(R.dimen.padding_small))
         ) {
             ProductImage(imageUrl = product.images?.get(0))
-           ProductInformation(product = product)
+            ProductInformation(product = product)
         }
     }
 }

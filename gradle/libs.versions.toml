@@ -19,6 +19,7 @@ viewModelVersion = "2.9.4"
 hiltNavigationVersion = "1.2.0"
 coilVersion = "2.4.0"
 materialIconVersion = "1.7.8"
+datastore = "1.1.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -47,6 +48,7 @@ androidx-lifecycle-viewmodel-compose = {group = "androidx.lifecycle", name = "li
 androidx-hilt-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose" ,version.ref = "hiltNavigationVersion" }
 androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "materialIconVersion" }
 androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core", version.ref = "materialIconVersion" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 
 
 [plugins]

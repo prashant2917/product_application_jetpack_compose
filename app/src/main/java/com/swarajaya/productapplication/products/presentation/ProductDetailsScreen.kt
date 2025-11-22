@@ -1,7 +1,14 @@
 package com.swarajaya.productapplication.products.presentation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -9,9 +16,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,7 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -37,7 +49,8 @@ import com.swarajaya.productapplication.core.presentation.AppHeader
 import com.swarajaya.productapplication.core.presentation.AppNavigationScreen
 import com.swarajaya.productapplication.core.presentation.ResultEvent
 import com.swarajaya.productapplication.core.presentation.getScreenTitle
-import com.swarajaya.productapplication.products.domain.Product
+import com.swarajaya.productapplication.products.domain.model.Product
+import com.swarajaya.productapplication.products.presentation.viewmodel.ProductDetailsViewModel
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,10 +60,17 @@ fun ProductDetailsScreen(
     viewModel: ProductDetailsViewModel = hiltViewModel()
 ) {
     val productState by viewModel.productState.collectAsState()
-    val productTitle = remember { mutableStateOf(AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(context = navController.context)) }
+    val productTitle =
+        remember { mutableStateOf(AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(context = navController.context)) }
 
     Scaffold(
-        topBar = { AppHeader(title = productTitle.value, navController = navController, showBackButton = true) }
+        topBar = {
+            AppHeader(
+                title = productTitle.value,
+                navController = navController,
+                showBackButton = true
+            )
+        }
     ) { paddingValues ->
         Box(
             modifier = Modifier
@@ -60,17 +80,23 @@ fun ProductDetailsScreen(
             contentAlignment = Alignment.Center
         ) {
             when (val state = productState) {
+                is ResultEvent.Idle -> {}
                 is ResultEvent.Loading -> {
                     CircularProgressIndicator()
                 }
+
                 is ResultEvent.Error -> {
                     Text(
                         text = state.message,
                         color = MaterialTheme.colorScheme.error
                     )
                 }
+
                 is ResultEvent.Success -> {
-                    productTitle.value = state.data.title?: AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(context = navController.context)
+                    productTitle.value =
+                        state.data.title ?: AppNavigationScreen.PRODUCT_LIST.name.getScreenTitle(
+                            context = navController.context
+                        )
                     ProductDetailsContent(product = state.data)
                 }
             }
@@ -90,7 +116,7 @@ fun ProductDetailsContent(product: Product) {
                 .verticalScroll(rememberScrollState()) // Make the card content scrollable
         ) {
             // Product Image
-            ImageSlider(images = product.images?: emptyList())
+            ImageSlider(images = product.images ?: emptyList())
 
 
             // Product Info Section
@@ -102,25 +128,25 @@ fun ProductDetailsContent(product: Product) {
             ) {
                 // Title and Category
                 Text(
-                    text = product.title?:"",
+                    text = product.title ?: "",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = product.category?:"",
+                    text = product.category ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
 
                 // Description
                 Text(
-                    text = product.description?:"",
+                    text = product.description ?: "",
                     style = MaterialTheme.typography.bodyLarge
                 )
 
                 // Price
                 Text(
-                    text =  LocalContext.current.getString(
+                    text = LocalContext.current.getString(
                         R.string.str_product_price,
                         product.price.toString()
                     ),
@@ -172,8 +198,7 @@ fun RatingBar(
 }
 
 @Composable
-fun ImageSlider(images : List<String>) {
-    //val images = product.images ?: emptyList()
+fun ImageSlider(images: List<String>) {
     // Remember the state of the pager (e.g., current page)
     val pagerState = rememberPagerState(pageCount = { images.size })
 
@@ -193,7 +218,10 @@ fun ImageSlider(images : List<String>) {
                     .data(images[page]) // Use the image for the current page
                     .crossfade(true)
                     .build(),
-                contentDescription = stringResource(R.string.product_image_content_description, page+1) ,
+                contentDescription = stringResource(
+                    R.string.product_image_content_description,
+                    page + 1
+                ),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize()
             )
@@ -207,7 +235,8 @@ fun ImageSlider(images : List<String>) {
             horizontalArrangement = Arrangement.Center
         ) {
             repeat(images.size) { iteration ->
-                val color = if (pagerState.currentPage == iteration) MaterialTheme.colorScheme.primary else Color.LightGray
+                val color =
+                    if (pagerState.currentPage == iteration) MaterialTheme.colorScheme.primary else Color.LightGray
                 Box(
                     modifier = Modifier
                         .padding(4.dp)
